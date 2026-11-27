@@ -55,8 +55,6 @@ const M={
 'carrieres|1598106529308-5e9944b6ea75':['labo','Contrôle qualité au laboratoire CBT'],
 'contact|1606185540834-d6e7483ee1a4':['cour','Cour du site CBT avec camions et conteneurs']
 };
-const G="<section><div class='w'><div class='hd rv'><span class='kick'>En images</span><h2>Le cacao, de la cabosse à la fève.</h2></div><div class='vals v4'><div class='pic tall rv'><img loading='lazy' src='/img/recolte.jpg' alt='Producteurs récoltant les cabosses de cacao'></div><div class='pic tall rv'><img loading='lazy' src='/img/cabosses-rouges.jpg' alt='Cabosses rouges sur le tronc'></div><div class='pic tall rv'><img loading='lazy' src='/img/cabosse-ouverte.jpg' alt='Cabosse ouverte et fèves de cacao'></div><div class='pic tall rv'><img loading='lazy' src='/img/feves.jpg' alt='Fèves de cacao séchées'></div></div></div></section>";
-const BAND="<div class='band'>";
 function img(h,slug){return h.split('[[').map(function(c,i){if(!i)return c;var k=c.indexOf(']]');var a=c.slice(0,k).split('|');var rest=c.slice(k+2);var m=M[slug+'|'+a[0]];if(!m){return U+a[0]+'?auto=format&amp;fit=crop&amp;w='+a[1]+'&amp;q=72'+rest}var q=String.fromCharCode(39);var s=rest.indexOf('alt='+q);if(s>=0&&s<14){var e=rest.indexOf(q,s+5);rest=rest.slice(0,s+5)+m[1]+rest.slice(e)}return '/img/'+m[0]+'.jpg'+rest}).join('')}
 async function photos(dir){
 fs.mkdirSync(dir,{recursive:true});
@@ -78,7 +76,6 @@ const L=fs.readFileSync('layout.html','utf8');
 for(const p of P){
 const b=fs.readFileSync(path.join('pages',p[0]+'.html'),'utf8');
 let o=L.split('{{title}}').join(p[1]).split('{{desc}}').join(p[2]).split('{{body}}').join(b);
-if(p[0]==='cacao'){if(o.indexOf(BAND)<0){throw new Error('Repere galerie introuvable')}o=o.split(BAND).join(G+BAND)}
 o=o.split('Photos : Unsplash').join('Photos : CBT et Unsplash');
 o=o.split('Les photographies proviennent de la banque d’images Unsplash et sont utilisées selon sa licence.').join('Les photographies proviennent de C.B.T et de la banque d’images Unsplash.');
 fs.writeFileSync(path.join('public',p[0]+'.html'),img(o,p[0]));
