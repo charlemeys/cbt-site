@@ -1,0 +1,39 @@
+(function(){
+var d=document,de=d.documentElement;
+var rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var intro=de.classList.contains('intro');
+var h=d.getElementById('hdr'),pg=d.getElementById('prog'),b=d.getElementById('burger'),n=d.getElementById('nav'),last=0;
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Fermer':'Menu';if(o){h.classList.add('s')}else{onS()}});
+var p=location.pathname;if(p.length>1&&p.slice(-1)==='/'){p=p.slice(0,-1)}
+var k=p.slice(1);
+if(k==='cacao'||k==='cafe'||k==='import-export'){k='produits-services'}
+if(k.indexOf('analyse-')===0||k.indexOf('actualite-')===0){k='actualites'}
+if(k==='mentions-legales'){k='a-propos'}
+n.querySelectorAll('.nl').forEach(function(a){if(a.getAttribute('data-k')===k){a.classList.add('on')}});
+function split(el){if(el.children.length){return}var ws=el.textContent.split(' ');el.textContent='';var j=0;ws.forEach(function(w){if(!w){return}var o=d.createElement('span');o.className='wd';var s=d.createElement('span');s.className='wi';s.style.setProperty('--i',j);j++;s.textContent=w;o.appendChild(s);el.appendChild(o);el.appendChild(d.createTextNode(' '))});el.classList.add('sp')}
+if(!rm){d.querySelectorAll('main h1,main h2').forEach(split)}
+d.querySelectorAll('.st,details').forEach(function(e){e.classList.add('rv')});
+d.querySelectorAll('.cards,.vals,.steps,.stats .w,.gl').forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty('--sd',((i%4)*120)+'ms')})});
+function count(el){var tx=el.textContent,i=0,num='';while(i<tx.length){var ch=tx.charAt(i),cc=tx.charCodeAt(i);if(ch>='0'&&ch<='9'){num+=ch}else if(ch!==' '&&cc!==160&&cc!==8239){break}i++}if(!num||rm){return}var end=parseInt(num,10),suf=tx.slice(i),t0=0;function fr(ts){if(!t0){t0=ts}var q=Math.min((ts-t0)/1900,1);var e=1-Math.pow(1-q,4);el.textContent=Math.round(end*e).toLocaleString('fr-FR')+' '+suf;if(q<1){requestAnimationFrame(fr)}}requestAnimationFrame(fr)}
+function show(t){t.classList.add('in');if(t.classList.contains('st')){count(t.querySelector('b'))}if(t.classList.contains('rv')){setTimeout(function(){t.classList.remove('rv','in');t.classList.add('sn')},2400)}}
+var pend=Array.prototype.slice.call(d.querySelectorAll('.rv,main section .sp,.band .sp'));
+function chk(){if(!pend.length){return}var lim=window.innerHeight*0.94;pend=pend.filter(function(e){if(e.getBoundingClientRect().top<lim){show(e);return false}return true})}
+setTimeout(function(){d.querySelectorAll('.hero h1,.ph h1').forEach(function(e){e.classList.add('in')})},intro?1500:120);
+var par=d.querySelectorAll('.hero>img,.ph>img,.band>img');
+function onS(){var y=window.scrollY||0,vh=window.innerHeight;h.classList.toggle('s',y>40||n.classList.contains('open'));if(!n.classList.contains('open')){h.classList.toggle('hide',y>last&&y>500)}last=y;var mx=de.scrollHeight-vh;if(pg){pg.style.transform='scaleX('+(mx>0?Math.min(y/mx,1):0)+')'}if(!rm){for(var i=0;i<par.length;i++){var im=par[i],r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh){continue}var ra=(r.top+r.height/2-vh/2)/vh;if(ra>1){ra=1}if(ra<-1){ra=-1}im.style.translate='0 '+(ra*-0.12*r.height).toFixed(1)+'px'}}}
+window.addEventListener('scroll',function(){onS();chk()},{passive:true});
+window.addEventListener('resize',function(){onS();chk()});
+window.addEventListener('load',chk);
+onS();chk();
+var iv=setInterval(function(){chk();if(!pend.length){clearInterval(iv)}},400);
+if(!rm&&window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+var c=d.createElement('div');c.className='cur';c.setAttribute('aria-hidden','true');d.body.appendChild(c);var cx=0,cy=0,tx=0,ty=0;
+d.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;c.classList.add('on');var t=e.target&&e.target.closest?e.target.closest('a,button,summary'):null;c.classList.toggle('big',!!t)});
+d.addEventListener('mouseleave',function(){c.classList.remove('on')});
+(function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;c.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';requestAnimationFrame(loop)})();
+d.querySelectorAll('.val,.card').forEach(function(el){el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',(px*100).toFixed(1)+'%');el.style.setProperty('--my',(py*100).toFixed(1)+'%');el.style.setProperty('--ry',((px-.5)*7).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*7).toFixed(2)+'deg')})});
+d.querySelectorAll('.btn').forEach(function(el){el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();el.style.translate=((e.clientX-r.left-r.width/2)*.2).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px'});el.addEventListener('mouseleave',function(){el.style.translate='0 0'})});
+}
+var nl=String.fromCharCode(10);
+d.querySelectorAll('form[data-subject]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.fm');if(!f.checkValidity()){m.textContent='Remplissez les champs obligatoires avec un e-mail valide.';return}var fd=new FormData(f);var t='';fd.forEach(function(v,key){t+=key+' : '+v+nl});m.textContent='Votre messagerie va s’ouvrir pour envoyer le message.';location.href='mailto:contact@cbt-cameroun.com?subject='+encodeURIComponent(f.getAttribute('data-subject'))+'&body='+encodeURIComponent(t)})});
+})();
