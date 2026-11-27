@@ -5,6 +5,17 @@
 .hdr.s .lgi{box-shadow:0 0 0 1px var(--line)}
 footer .lgi{width:58px;height:58px;border-radius:15px}
 .curtain img{display:block;width:96px;height:96px;border-radius:24px;background:#fff;margin:0 auto 22px;animation:ci .8s cubic-bezier(.2,.8,.2,1) both}
+figure{margin:0}
+.cap{font-size:.88rem;color:var(--mut);margin-top:12px;padding-left:14px;border-left:2px solid var(--leaf);line-height:1.45}
+.mos{display:grid;grid-template-columns:repeat(12,1fr);gap:26px 22px}
+.mos figure{grid-column:span 4}.mos figure:nth-child(1){grid-column:span 7}.mos figure:nth-child(2){grid-column:span 5}
+.mos .pic{aspect-ratio:auto;height:290px}.mos figure:nth-child(-n+2) .pic{height:430px}
+.duo{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden}
+.duo>div{padding:60px;display:grid;gap:20px;align-content:start;justify-items:start}
+.duo h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.duo .a{background:var(--g);color:#fff}.duo .a p{color:rgba(255,255,255,.86)}
+.duo .b{background:var(--sand)}.duo .b p{color:var(--mut)}
+@media (max-width:960px){.mos figure,.mos figure:nth-child(1),.mos figure:nth-child(2){grid-column:span 12}.mos .pic,.mos figure:nth-child(-n+2) .pic{height:280px}.duo{grid-template-columns:1fr}.duo>div{padding:36px 28px}}
 @media (max-width:560px){.lgi{width:42px;height:42px;border-radius:11px}}
 </style>
 <script>(function(){var c='js';try{if(!sessionStorage.getItem('cbt')){c+=' intro';sessionStorage.setItem('cbt','1')}}catch(e){}document.documentElement.className=c})()</script></head><body>
