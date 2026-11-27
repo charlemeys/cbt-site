@@ -9,7 +9,7 @@ figure{margin:0}
 .mos{display:grid;grid-template-columns:repeat(12,1fr);gap:26px 22px}
 .mos figure{grid-column:span 4}.mos figure:nth-child(1){grid-column:span 7}.mos figure:nth-child(2){grid-column:span 5}
 .mos .pic{aspect-ratio:auto;height:290px}.mos figure:nth-child(-n+2) .pic{height:430px}
-.duo{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden}
+.duo{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden}
 .duo>div{padding:60px;display:grid;gap:20px;align-content:start;justify-items:start}
 .duo h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
 .duo .a{background:var(--g);color:#fff}.duo .a p{color:rgba(255,255,255,.86)}
@@ -30,10 +30,10 @@ figure{margin:0}
 .fig b{display:block;font-size:clamp(2.6rem,5.2vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--g);font-variant-numeric:tabular-nums}
 .fig span{display:block;margin-top:12px;color:var(--mut);font-size:.98rem;max-width:22ch}
 .locs{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:stretch}
-.map{border-radius:22px;overflow:hidden;min-height:420px;background:var(--sand);border:1px solid var(--line)}
+.map{border-radius:8px;overflow:hidden;min-height:420px;background:var(--sand);border:1px solid var(--line)}
 .map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
 .loclist{display:grid;gap:22px;align-content:start}
-.loc{border:1px solid var(--line);border-radius:22px;padding:30px;display:grid;gap:10px;background:#fff}
+.loc{border:1px solid var(--line);border-radius:8px;padding:30px;display:grid;gap:10px;background:#fff}
 .loc p{color:var(--mut);font-size:.98rem}.loc .locc{font-weight:700;color:var(--ink);font-size:.92rem}
 @media (max-width:960px){.figs,.figs.f3{grid-template-columns:1fr 1fr}.locs{grid-template-columns:1fr}.mos figure,.mos figure:nth-child(1),.mos figure:nth-child(2){grid-column:span 12}.mos .pic,.mos figure:nth-child(-n+2) .pic{height:280px}.duo{grid-template-columns:1fr}.duo>div{padding:36px 28px}}
 @media (max-width:560px){.lgi{width:46px;height:46px}}
