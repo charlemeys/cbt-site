@@ -21,7 +21,7 @@ const P=[
 ['mentions-legales','Mentions légales'+S,'Mentions légales du site de Cameroon Business and Trade.']
 ];
 // Photos CBT deja recadrees et ameliorees, stockees dans le depot GitHub
-const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','bureau','conteneur-double','palettes','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','installation','blouse-cbt','piles'];
+const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','poster-cour','poster-entrepot','poster-ensachage','bureau','conteneur-double','palettes','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','installation','blouse-cbt','piles'];
 // Remplacements : 'page|photo Unsplash' -> [cle CBT, texte alternatif]
 const M={
 'analyse-rdue|1781453641222-5eefaed81436':['u-foret','Forêt tropicale vue du ciel'],
@@ -88,6 +88,19 @@ console.log('Hors ligne, photo non telechargee : '+k);
 }
 console.log('Photos Unsplash : '+Object.keys(X).length);
 }
+// Videos tournees sur le site (fichiers .mp4 a la racine du depot)
+const V=['video-cour','video-entrepot','video-ensachage'];
+async function videos(dir){
+fs.mkdirSync(dir,{recursive:true});
+for(const k of V){
+let buf;
+if(process.env.CBT_LOCAL){buf=fs.readFileSync(path.join(process.env.CBT_LOCAL,k+'.mp4'))}
+else{const r=await fetch(RAW+k+'.mp4');if(!r.ok){throw new Error('Video introuvable : '+k+' ('+r.status+')')}buf=Buffer.from(await r.arrayBuffer())}
+if(buf.length<200000){throw new Error('Video trop petite : '+k)}
+fs.writeFileSync(path.join(dir,k+'.mp4'),buf);
+}
+console.log('Videos : '+V.length);
+}
 async function photos(dir){
 fs.mkdirSync(dir,{recursive:true});
 for(const k of J){
@@ -104,6 +117,7 @@ async function main(){
 fs.mkdirSync('public',{recursive:true});
 await photos(path.join('public','img'));
 await stock(path.join('public','img'));
+await videos(path.join('public','video'));
 if(process.argv[2]==='--img-only'){return}
 const L=fs.readFileSync('layout.html','utf8');
 for(const p of P){
