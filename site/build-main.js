@@ -127,7 +127,9 @@ o=o.split('Photos : Unsplash').join('Photos : CBT et Unsplash');
 o=o.split('Les photographies proviennent de la banque d’images Unsplash et sont utilisées selon sa licence.').join('Les photographies proviennent de C.B.T et de la banque d’images Unsplash.');
 fs.writeFileSync(path.join('public',p[0]+'.html'),img(o,p[0]));
 }
-for(const f of ['styles.css','anim.css','script.js']){fs.copyFileSync(f,path.join('public',f))}
+for(const f of ['styles.css','anim.css','fin.css','script.js']){fs.copyFileSync(f,path.join('public',f))}
+fs.mkdirSync(path.join('public','fonts'),{recursive:true});
+for(const f of fs.readdirSync('fonts')){fs.copyFileSync(path.join('fonts',f),path.join('public','fonts',f))}
 console.log('Pages : '+P.length);
 }
 main().catch(function(e){console.error(e);process.exit(1)});
