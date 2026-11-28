@@ -21,9 +21,14 @@ const P=[
 ['mentions-legales','Mentions légales'+S,'Mentions légales du site de Cameroon Business and Trade.']
 ];
 // Photos CBT deja recadrees et ameliorees, stockees dans le depot GitHub
-const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges'];
+const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','bureau','conteneur-double','palettes','doublure','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','allee','installation','blouse-cbt','hangar-2','piles'];
 // Remplacements : 'page|photo Unsplash' -> [cle CBT, texte alternatif]
 const M={
+'analyse-rdue|1781453641222-5eefaed81436':['piles','Sacs empilés par lots sous le hangar CBT'],
+'analyse-arabica-robusta|1781453641222-5eefaed81436':['hangar-2','Hangar de stockage du site CBT'],
+'analyse-fermentation|1781453641222-5eefaed81436':['labo-echantillons','Échantillons de fèves au laboratoire CBT'],
+'actualite-lancement-site|1781453641222-5eefaed81436':['deux-conteneurs','Camion chargé de deux conteneurs sur le site CBT'],
+'ressources|1781453641222-5eefaed81436':['baches','Cour du site CBT et stocks sous bâche'],
 'index|1781453642358-e6f8a279724e':['site','Site CBT : hangars de stockage, camions et conteneurs'],
 'index|1493925410384-84f842e616fb':['chargement','Chargement d’un conteneur sur le site CBT'],
 'index|1781453641222-5eefaed81436':['cacao-stock','Sacs et fèves de cacao en entrepôt'],
