@@ -21,11 +21,11 @@ const P=[
 ['mentions-legales','Mentions légales'+S,'Mentions légales du site de Cameroon Business and Trade.']
 ];
 // Photos CBT deja recadrees et ameliorees, stockees dans le depot GitHub
-const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','bureau','conteneur-double','palettes','doublure','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','allee','installation','blouse-cbt','hangar-2','piles'];
+const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','bureau','conteneur-double','palettes','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','installation','blouse-cbt','piles'];
 // Remplacements : 'page|photo Unsplash' -> [cle CBT, texte alternatif]
 const M={
-'analyse-rdue|1781453641222-5eefaed81436':['piles','Sacs empilés par lots sous le hangar CBT'],
-'analyse-arabica-robusta|1781453641222-5eefaed81436':['hangar-2','Hangar de stockage du site CBT'],
+'analyse-rdue|1781453641222-5eefaed81436':['u-foret','Forêt tropicale vue du ciel'],
+'analyse-arabica-robusta|1781453641222-5eefaed81436':['u-cafeiers','Caféiers en rangs sur une colline'],
 'analyse-fermentation|1781453641222-5eefaed81436':['labo-echantillons','Échantillons de fèves au laboratoire CBT'],
 'actualite-lancement-site|1781453641222-5eefaed81436':['deux-conteneurs','Camion chargé de deux conteneurs sur le site CBT'],
 'ressources|1781453641222-5eefaed81436':['baches','Cour du site CBT et stocks sous bâche'],
@@ -61,6 +61,33 @@ const M={
 'contact|1606185540834-d6e7483ee1a4':['cour','Cour du site CBT avec camions et conteneurs']
 };
 function img(h,slug){return h.split('[[').map(function(c,i){if(!i)return c;var k=c.indexOf(']]');var a=c.slice(0,k).split('|');var rest=c.slice(k+2);var m=M[slug+'|'+a[0]];if(!m){return U+a[0]+'?auto=format&amp;fit=crop&amp;w='+a[1]+'&amp;q=72'+rest}var q=String.fromCharCode(39);var s=rest.indexOf('alt='+q);if(s>=0&&s<14){var e=rest.indexOf(q,s+5);rest=rest.slice(0,s+5)+m[1]+rest.slice(e)}return '/img/'+m[0]+'.jpg'+rest}).join('')}
+// Photos libres de droits (Unsplash) telechargees au moment du build : cle -> [identifiant, largeur]
+const X={
+'u-planteur':['1781453641196-0e0b6f849cb2',1200],
+'u-plantation':['1781453640199-b37c09897dd0',1400],
+'u-feves-mains':['1507576164121-220762647800',1200],
+'u-feves-examen':['1493925410384-84f842e616fb',1200],
+'u-cafe-vert':['1703646619157-eb553d16d402',1200],
+'u-cafe-panier':['1789419773211-075a4c400b4b',1400],
+'u-port':['1769837496184-32831581c55a',1400],
+'u-foret':['1559556064-4161b6be179b',1920],
+'u-cafeiers':['1762686852371-763b689910b2',1920]
+};
+async function stock(dir){
+for(const k in X){
+try{
+const r=await fetch(U+X[k][0]+'?fm=jpg&fit=crop&w='+X[k][1]+'&q=72');
+if(!r.ok){throw new Error('HTTP '+r.status)}
+const buf=Buffer.from(await r.arrayBuffer());
+if(buf.length<15000||buf[0]!==0xFF||buf[1]!==0xD8){throw new Error('fichier invalide ('+buf.length+' octets)')}
+fs.writeFileSync(path.join(dir,k+'.jpg'),buf);
+}catch(e){
+if(process.env.VERCEL){throw new Error('Photo Unsplash indisponible : '+k+' ('+e.message+')')}
+console.log('Hors ligne, photo non telechargee : '+k);
+}
+}
+console.log('Photos Unsplash : '+Object.keys(X).length);
+}
 async function photos(dir){
 fs.mkdirSync(dir,{recursive:true});
 for(const k of J){
@@ -76,6 +103,7 @@ console.log('Photos : '+J.length);
 async function main(){
 fs.mkdirSync('public',{recursive:true});
 await photos(path.join('public','img'));
+await stock(path.join('public','img'));
 if(process.argv[2]==='--img-only'){return}
 const L=fs.readFileSync('layout.html','utf8');
 for(const p of P){
