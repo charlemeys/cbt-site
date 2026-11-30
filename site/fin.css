@@ -160,3 +160,19 @@ textarea{border:1px solid #bdb8ab;border-radius:2px;background:rgba(255,255,255,
 .sld .dot:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sld .hpl{position:static;width:36px;height:36px;margin-left:8px}
 @media(max-width:700px){.sld{right:14px;bottom:10px}.sld .dot{width:22px}}
+
+/* rythme vertical resserre */
+section{padding:66px 0}
+.band{padding:104px 0}
+.hd{margin-bottom:40px}
+.hdr2{margin-bottom:40px}
+.hdr2 .hd{margin-bottom:0}
+@media (max-width:960px){section{padding:46px 0}.band{padding:70px 0}.hd,.hdr2{margin-bottom:30px}.hdr2 .hd{margin-bottom:0}}
+
+/* carte en pleine largeur, adresses dessous */
+.locs{grid-template-columns:1fr;gap:28px}
+.map{min-height:520px}
+.map iframe{height:520px;min-height:520px}
+.loclist{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 48px}
+.loc{align-content:start}
+@media (max-width:960px){.map{min-height:380px}.map iframe{height:380px;min-height:380px}}
