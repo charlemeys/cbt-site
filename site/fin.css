@@ -148,3 +148,15 @@ textarea{border:1px solid #bdb8ab;border-radius:2px;background:rgba(255,255,255,
 .hpl span{width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
 .hpl.off span{width:0;height:0;margin-left:3px;border:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
 @media(max-width:700px){.hpl{right:14px;bottom:10px;width:36px;height:36px}}
+
+/* banniere a images qui defilent */
+.phs>img{opacity:0;transition:opacity 1.6s ease}
+.phs>img.on{opacity:1}
+.sld{position:absolute;z-index:3;right:22px;bottom:26px;display:flex;align-items:center;gap:8px}
+.sld[hidden]{display:none}
+.sld .dot{position:relative;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.sld .dot::after{content:'';position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(255,255,255,.42);transition:background .3s}
+.sld .dot.on::after{background:#fff}
+.sld .dot:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sld .hpl{position:static;width:36px;height:36px;margin-left:8px}
+@media(max-width:700px){.sld{right:14px;bottom:10px}.sld .dot{width:22px}}
