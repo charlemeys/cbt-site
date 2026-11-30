@@ -110,6 +110,22 @@ catch(e){if(process.env.VERCEL){throw new Error('Film introuvable : '+k+' ('+e.m
 }
 console.log('Film : '+n);
 }
+const HD=process.env.CBT_HD||'https://d2ol7oe51mr4n9.cloudfront.net/user_3HS9a4Oxmk6TW8cuCLebsVvED04/e75f9fa9-80f1-4d34-a66a-ce0fae855b9a.tar';
+async function hd(dir){
+let n=0;
+try{
+const r=await fetch(HD);if(!r.ok){throw new Error('HTTP '+r.status)}
+const b=Buffer.from(await r.arrayBuffer());
+const txt=(a,z)=>{const t=b.toString('latin1',a,z);const i=t.indexOf('\u0000');return (i<0?t:t.slice(0,i)).trim()};
+for(let o=0;o+512<=b.length;){
+const name=txt(o,o+100);if(!name){break}
+const size=parseInt(txt(o+124,o+136),8)||0;const type=b[o+156];const data=b.subarray(o+512,o+512+size);
+o+=512+Math.ceil(size/512)*512;
+if((type===48||type===0)&&/^[a-z0-9-]+\.jpg$/.test(name)&&J.includes(name.slice(0,-4))&&size>30000&&data.length===size&&data[0]===0xFF&&data[1]===0xD8&&data[size-2]===0xFF&&data[size-1]===0xD9){fs.writeFileSync(path.join(dir,name),data);n++}
+}
+}catch(e){console.log('Photos HD indisponibles ('+e.message+') : photos standard conservees')}
+console.log('Photos HD : '+n);
+}
 async function photos(dir){
 fs.mkdirSync(dir,{recursive:true});
 for(const k of J){
@@ -125,6 +141,7 @@ console.log('Photos : '+J.length);
 async function main(){
 fs.mkdirSync('public',{recursive:true});
 await photos(path.join('public','img'));
+await hd(path.join('public','img'));
 await stock(path.join('public','img'));
 await videos(path.join('public','video'));
 await film(path.join('public','video'));
