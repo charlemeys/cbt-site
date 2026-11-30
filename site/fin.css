@@ -136,3 +136,15 @@ textarea{border:1px solid #bdb8ab;border-radius:2px;background:rgba(255,255,255,
 @media (prefers-reduced-motion:reduce){.js .rv{transform:none}}
 @media (max-width:960px){.st{border-left:0;padding:30px 0}.duo>div{padding:38px 28px}.cta{padding:46px 30px}}
 @media (max-width:560px){form{padding:26px}}
+
+/* film de la page d'accueil */
+.hero>.hv{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.hero.film>.hv{opacity:1}
+.hero.film::after{background:linear-gradient(180deg,rgba(6,26,19,.64) 0%,rgba(6,26,19,.36) 42%,rgba(6,26,19,.88) 100%)}
+.hpl{position:absolute;z-index:3;right:22px;bottom:26px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(6,26,19,.35);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:background .25s,border-color .25s}
+.hpl[hidden]{display:none}
+.hpl:hover{background:var(--leaf);border-color:var(--leaf)}
+.hpl:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hpl span{width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
+.hpl.off span{width:0;height:0;margin-left:3px;border:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+@media(max-width:700px){.hpl{right:14px;bottom:10px;width:36px;height:36px}}
