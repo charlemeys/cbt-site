@@ -209,3 +209,7 @@ section{padding:66px 0}
 @media (max-width:1180px){.ni.lng{order:-1;padding:8px 0 14px;font-size:.9rem;gap:6px}}
 @media (min-width:1380px){nav{gap:17px}.nc{padding:9px 16px}}
 @media (min-width:1181px) and (max-width:1379px){nav{gap:18px}.hdr .lt{display:none}}
+@media (min-width:961px){.steps.s3{grid-template-columns:repeat(3,1fr);row-gap:48px}}
+.duo .list{margin:0}
+.duo .a .list li{color:rgba(255,255,255,.88)}
+.duo .a .list li::before{background:var(--leaf)}

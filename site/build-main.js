@@ -23,7 +23,7 @@ const P=[
 ['espace-employes','Espace employés'+S,'Espace réservé à l’équipe C.B.T : messagerie, signature et aide.']
 ];
 // Photos CBT deja recadrees et ameliorees, stockees dans le depot GitHub
-const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','poster-cour','poster-entrepot','poster-ensachage','bureau','conteneur-double','palettes','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','installation','blouse-cbt','piles','cacao-1','cacao-2','cacao-3','cacao-4','cafe-1','cafe-2','cafe-3','cafe-4'];
+const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','poster-cour','poster-entrepot','poster-ensachage','bureau','conteneur-double','palettes','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','installation','blouse-cbt','piles','bureau-cbt','cacao-1','cacao-2','cacao-3','cacao-4','cafe-1','cafe-2','cafe-3','cafe-4'];
 // Remplacements : 'page|photo Unsplash' -> [cle CBT, texte alternatif]
 const M={
 'analyse-rdue|1781453641222-5eefaed81436':['u-foret','Forêt tropicale vue du ciel'],
