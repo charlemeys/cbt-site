@@ -213,3 +213,5 @@ section{padding:66px 0}
 .duo .list{margin:0}
 .duo .a .list li{color:rgba(255,255,255,.88)}
 .duo .a .list li::before{background:var(--leaf)}
+.msg2 .list b{color:var(--ink);font-weight:600}
+.msg2 .msgp{margin-bottom:16px}
