@@ -19,7 +19,7 @@ const P=[
 ['carrieres','Carrières'+S,'Rejoindre C.B.T : nos métiers et candidature spontanée.'],
 ['contact','Contact'+S,'Contactez C.B.T à Bafang, Cameroun.'],
 ['mentions-legales','Mentions légales'+S,'Mentions légales du site de Cameroon Business and Trade.'],
-['messagerie','Messagerie'+S,'Accès à la messagerie de l’équipe C.B.T.']
+['espace-employes','Espace employés'+S,'Espace réservé à l’équipe C.B.T : messagerie, signature et aide.']
 ];
 // Photos CBT deja recadrees et ameliorees, stockees dans le depot GitHub
 const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','poster-cour','poster-entrepot','poster-ensachage','bureau','conteneur-double','palettes','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','installation','blouse-cbt','piles','cacao-1','cacao-2','cacao-3','cacao-4','cafe-1','cafe-2','cafe-3','cafe-4'];
@@ -152,7 +152,7 @@ for(const p of P){
 const b=fs.readFileSync(path.join('pages',p[0]+'.html'),'utf8');
 let o=L.split('{{title}}').join(p[1]).split('{{desc}}').join(p[2]).split('{{body}}').join(b);
 o=o.split('Photos : Unsplash').join('Photos : CBT et Unsplash');
-if(p[0]==='messagerie'){o=o.split('</head>').join("<meta name='robots' content='noindex'><link rel='manifest' href='/app/messagerie.webmanifest'></head>")}
+if(p[0]==='espace-employes'){o=o.split('</head>').join("<meta name='robots' content='noindex'><link rel='manifest' href='/app/messagerie.webmanifest'></head>")}
 o=o.split('Les photographies proviennent de la banque d’images Unsplash et sont utilisées selon sa licence.').join('Les photographies proviennent de C.B.T et de la banque d’images Unsplash.');
 fs.writeFileSync(path.join('public',p[0]+'.html'),img(o,p[0]));
 }

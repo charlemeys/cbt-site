@@ -198,3 +198,5 @@ section{padding:66px 0}
 .msgm img{width:96px;height:96px}
 .msgm span{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.25;color:rgba(255,255,255,.92)}
 @media (max-width:700px){.msgm img{width:76px;height:76px}.msgm span{font-size:1.1rem}}
+
+.msgp{color:var(--mut);max-width:46ch}

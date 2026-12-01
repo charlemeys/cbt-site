@@ -1,8 +1,8 @@
 {
- "name": "Messagerie CBT",
- "short_name": "CBT Mail",
- "description": "Accès à la messagerie de Cameroon Business and Trade",
- "start_url": "/messagerie",
+ "name": "Espace employés CBT",
+ "short_name": "CBT",
+ "description": "Espace employés de Cameroon Business and Trade : messagerie et signature",
+ "start_url": "/espace-employes",
  "scope": "/",
  "display": "standalone",
  "background_color": "#0E3B2E",
