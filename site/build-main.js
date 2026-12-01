@@ -1,4 +1,5 @@
-const fs=require('fs');const path=require('path');
+const fs=require('fs');const path=require('path');const I=require('./i18n.js');
+const SITE='https://cbt-one.com';
 const U='https://images.unsplash.com/photo-';
 const RAW='https://raw.githubusercontent.com/charlemeys/cbt-site/main/';
 const S=' | Cameroon Business and Trade';
@@ -148,19 +149,50 @@ await videos(path.join('public','video'));
 await film(path.join('public','video'));
 if(process.argv[2]==='--img-only'){return}
 const L=fs.readFileSync('layout.html','utf8');
+const EN=JSON.parse(fs.readFileSync('en.json','utf8'));
+const missing=new Set();const segs=[];
+fs.mkdirSync(path.join('public','en'),{recursive:true});
+const NOINDEX={'espace-employes':1};
+// Selecteur de langue : en-tete (FR / EN) et pied de page (nom complet)
+function sw(slug,lang){
+const fr=I.frUrl(slug),en=I.enUrl(slug);
+const a=lang==='fr'?"<span aria-current='true'>FR</span><a href='"+en+"' lang='en' hreflang='en' title='English version'>EN</a>":"<a href='"+fr+"' lang='fr' hreflang='fr' title='Version française'>FR</a><span aria-current='true'>EN</span>";
+const b=lang==='fr'?"<a href='"+en+"' lang='en' hreflang='en'>English</a>":"<a href='"+fr+"' lang='fr' hreflang='fr'>Français</a>";
+return [a,b]}
+function alt(slug,lang){
+const fr=SITE+I.frUrl(slug),en=SITE+I.enUrl(slug);
+return "<link rel='canonical' href='"+(lang==='fr'?fr:en)+"'><link rel='alternate' hreflang='fr' href='"+fr+"'><link rel='alternate' hreflang='en' href='"+en+"'><link rel='alternate' hreflang='x-default' href='"+fr+"'>"}
+function fill(o,slug,lang){const s=sw(slug,lang);return o.split('{{lang}}').join(s[0]).split('{{lang2}}').join(s[1]).split('{{alt}}').join(alt(slug,lang))}
 for(const p of P){
 const b=fs.readFileSync(path.join('pages',p[0]+'.html'),'utf8');
-let o=L.split('{{title}}').join(p[1]).split('{{desc}}').join(p[2]).split('{{body}}').join(b);
+let o=L.split('{{title}}').join(p[1]).split('{{desc}}').join(p[2]).split('{{body}}').join(b).split('{{page}}').join(p[0]);
 o=o.split('Photos : Unsplash').join('Photos : CBT et Unsplash');
-if(p[0]==='espace-employes'){o=o.split('</head>').join("<meta name='robots' content='noindex'><link rel='manifest' href='/app/messagerie.webmanifest'></head>")}
+if(NOINDEX[p[0]]){o=o.split('</head>').join("<meta name='robots' content='noindex'><link rel='manifest' href='/app/messagerie.webmanifest'></head>")}
 o=o.split('Les photographies proviennent de la banque d’images Unsplash et sont utilisées selon sa licence.').join('Les photographies proviennent de C.B.T et de la banque d’images Unsplash.');
-fs.writeFileSync(path.join('public',p[0]+'.html'),img(o,p[0]));
+o=img(o,p[0]);
+fs.writeFileSync(path.join('public',p[0]+'.html'),fill(o,p[0],'fr'));
+// Version anglaise
+I.segments(o).forEach(function(s){if(segs.indexOf(s)<0){segs.push(s)}});
+let e=I.translate(o,EN,missing);
+e=I.links(e).split("<html lang='fr'").join("<html lang='en'");
+fs.writeFileSync(path.join('public','en',(I.SLUG[p[0]]||'index')+'.html'),fill(e,p[0],'en'));
 }
+if(process.env.CBT_SEGMENTS){fs.writeFileSync(process.env.CBT_SEGMENTS,JSON.stringify(segs,null,1))}
+if(missing.size){console.log('Anglais : '+missing.size+' segment(s) sans traduction');Array.from(missing).slice(0,40).forEach(function(s){console.log('  - '+s.slice(0,110))});if(process.env.CBT_STRICT){throw new Error('Traduction anglaise incomplete')}}
+else{console.log('Anglais : '+segs.length+' segments traduits')}
+// Plan du site et robots.txt
+let sm="<?xml version='1.0' encoding='UTF-8'?>\n<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9' xmlns:xhtml='http://www.w3.org/1999/xhtml'>\n";
+for(const p of P){if(NOINDEX[p[0]]){continue}
+const fr=SITE+I.frUrl(p[0]),en=SITE+I.enUrl(p[0]);
+const x="<xhtml:link rel='alternate' hreflang='fr' href='"+fr+"'/><xhtml:link rel='alternate' hreflang='en' href='"+en+"'/>";
+sm+='<url><loc>'+fr+'</loc>'+x+'</url>\n<url><loc>'+en+'</loc>'+x+'</url>\n'}
+fs.writeFileSync(path.join('public','sitemap.xml'),sm+'</urlset>\n');
+fs.writeFileSync(path.join('public','robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n');
 for(const f of ['styles.css','anim.css','fin.css','script.js']){fs.copyFileSync(f,path.join('public',f))}
 fs.mkdirSync(path.join('public','app'),{recursive:true});
 for(const f of fs.readdirSync('app')){fs.copyFileSync(path.join('app',f),path.join('public','app',f))}
 fs.mkdirSync(path.join('public','fonts'),{recursive:true});
 for(const f of fs.readdirSync('fonts')){fs.copyFileSync(path.join('fonts',f),path.join('public','fonts',f))}
-console.log('Pages : '+P.length);
+console.log('Pages : '+P.length+' x 2 langues');
 }
 main().catch(function(e){console.error(e);process.exit(1)});
