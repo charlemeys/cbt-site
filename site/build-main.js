@@ -4,13 +4,15 @@ const U='https://images.unsplash.com/photo-';
 const RAW='https://raw.githubusercontent.com/charlemeys/cbt-site/main/';
 const S=' | Cameroon Business and Trade';
 const P=[
-['index','Cameroon Business and Trade | Négoce de cacao et de café','Cameroon Business and Trade (C.B.T) achète, négocie et exporte le cacao et le café du Cameroun vers toutes les destinations du monde.'],
+['index','CBT | Négoce et export de cacao et de café du Cameroun, Bafang','CBT achète, contrôle et exporte le cacao et le café du Cameroun. Qualité ISO, traçabilité, Incoterms 2020, documents d’export complets. Demandez une offre.'],
 ['a-propos','À propos'+S,'C.B.T, société anonyme camerounaise de négoce de cacao et de café, basée à Bafang.'],
 ['durabilite','Durabilité'+S,'Producteurs, nature, traçabilité : l’approche de C.B.T pour un négoce responsable.'],
 ['produits-services','Produits et services'+S,'Cacao, café et services d’import-export proposés par C.B.T.'],
-['cacao','Cacao'+S,'Fèves de cacao du Cameroun, fermentées, séchées et conditionnées pour l’export.'],
-['cafe','Café'+S,'Café vert Arabica et Robusta du Cameroun, usiné et préparé pour l’export.'],
-['import-export','Import-export'+S,'Sourcing, contrôle qualité, documentation et logistique d’exportation.'],
+['cacao','Cacao'+S,'Cacao du Cameroun classé Grade I et Grade II selon ISO 2451. Épreuve à la coupe, humidité contrôlée, sacs de jute ou vrac. CBT, Bafang.'],
+['cafe','Café'+S,'Café vert Arabica et Robusta du Cameroun. Contrôle ISO 4072, ISO 6673, ISO 10470. Documents d’export complets. CBT, Bafang.'],
+['import-export','Import-export'+S,'Export de cacao et de café du Cameroun : Incoterms 2020, crédit documentaire UCP 600, certificats d’origine et phytosanitaires, conteneurs ISO.'],
+['demande-offre','Demander une offre'+S,'Demandez une offre de cacao ou de café du Cameroun : réponse sous 48 heures ouvrées avec un prix, un délai et des conditions de vente.'],
+['vendre-votre-recolte','Vendre votre récolte'+S,'Planteurs et coopératives : vendez votre cacao ou votre café à C.B.T, à Bafang. Contrôle fait avec vous, pesée devant vous, reçu détaillé.'],
 ['actualites','Actualités et analyses'+S,'Actualités de C.B.T et analyses des filières cacao et café.'],
 ['analyse-rdue','Règlement européen sur la déforestation'+S,'Ce que le règlement européen sur la déforestation change pour le cacao et le café.'],
 ['analyse-arabica-robusta','Arabica et Robusta'+S,'Deux cafés, deux terroirs, deux marchés.'],
@@ -20,6 +22,7 @@ const P=[
 ['carrieres','Carrières'+S,'Rejoindre C.B.T : nos métiers et candidature spontanée.'],
 ['contact','Contact'+S,'Contactez C.B.T à Bafang, Cameroun.'],
 ['mentions-legales','Mentions légales'+S,'Mentions légales du site de Cameroon Business and Trade.'],
+['politique-de-confidentialite','Politique de confidentialité'+S,'Comment Cameroon Business and Trade collecte, utilise et protège les données personnelles.'],
 ['espace-employes','Espace employés'+S,'Espace réservé à l’équipe C.B.T : messagerie, signature et aide.']
 ];
 // Photos CBT deja recadrees et ameliorees, stockees dans le depot GitHub
@@ -170,7 +173,7 @@ o=o.split('Photos : Unsplash').join('Photos : CBT et Unsplash');
 if(NOINDEX[p[0]]){o=o.split('</head>').join("<meta name='robots' content='noindex'><link rel='manifest' href='/app/messagerie.webmanifest'></head>")}
 o=o.split('Les photographies proviennent de la banque d’images Unsplash et sont utilisées selon sa licence.').join('Les photographies proviennent de C.B.T et de la banque d’images Unsplash.');
 o=img(o,p[0]);
-fs.writeFileSync(path.join('public',p[0]+'.html'),fill(o,p[0],'fr'));
+fs.writeFileSync(path.join('public',p[0]+'.html'),I.typo(fill(o,p[0],'fr')));
 // Version anglaise
 I.segments(o).forEach(function(s){if(segs.indexOf(s)<0){segs.push(s)}});
 let e=I.translate(o,EN,missing);

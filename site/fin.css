@@ -215,3 +215,19 @@ section{padding:66px 0}
 .duo .a .list li::before{background:var(--leaf)}
 .msg2 .list b{color:var(--ink);font-weight:600}
 .msg2 .msgp{margin-bottom:16px}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:1rem;min-width:520px}
+.tbl th{text-align:left;font-family:var(--serif);font-weight:500;font-size:1.08rem;padding:14px 18px 14px 0;border-bottom:1px solid var(--ink)}
+.tbl td{padding:15px 18px 15px 0;border-bottom:1px solid var(--line);color:var(--mut);vertical-align:top}
+.tbl td:first-child{color:var(--ink)}
+.tbln{margin-top:22px;color:var(--mut);font-size:.95rem;max-width:78ch}
+.prose .tbl{font-size:.98rem}
+.prose ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.prose a{color:var(--g);text-decoration:underline;text-underline-offset:3px}
+ol.nlist{margin:0;padding-left:1.3em;display:grid;gap:12px;color:var(--mut)}
+ol.nlist strong{color:var(--ink);font-weight:600}
+.stats.refs .st b{font-size:1.5rem}
+.figs .fig span{max-width:34ch}
+details p a{color:var(--g);text-decoration:underline;text-underline-offset:3px}
+.txt h3{font-size:1.35rem}
+.hero h1{max-width:17.5em;font-size:clamp(1.8rem,4vw,3.55rem);line-height:1.1}

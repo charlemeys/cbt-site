@@ -4,7 +4,7 @@
 // Un segment sans traduction reste en francais et est signale a la construction.
 const VOID=new Set(['img','br','input','meta','link','hr','source','wbr']);
 const INLINE=new Set(['a','b','strong','em','i','span','br','small','sup','sub','abbr','u']);
-const ATTR=['alt','title','aria-label','placeholder','data-subject'];
+const ATTR=['alt','title','aria-label','placeholder','data-subject','data-ok'];
 const FIELD=new Set(['input','select','textarea']);
 // Adresse francaise -> adresse anglaise (sous /en/)
 const SLUG={
@@ -15,6 +15,8 @@ const SLUG={
 'cacao':'cocoa',
 'cafe':'coffee',
 'import-export':'import-export',
+'demande-offre':'request-a-quote',
+'vendre-votre-recolte':'sell-your-crop',
 'actualites':'news',
 'analyse-rdue':'eu-deforestation-regulation',
 'analyse-arabica-robusta':'arabica-robusta',
@@ -24,6 +26,7 @@ const SLUG={
 'carrieres':'careers',
 'contact':'contact',
 'mentions-legales':'legal-notice',
+'politique-de-confidentialite':'privacy-policy',
 'espace-employes':'staff'
 };
 function frUrl(slug){return slug==='index'?'/':'/'+slug}
@@ -76,4 +79,6 @@ walk(r,function(s){if(Object.prototype.hasOwnProperty.call(dict,s)){return dict[
 return ser(r)}
 // Liens internes vers les pages anglaises
 function links(html){return html.replace(/href='\/([a-z0-9-]*)(#[^']*)?'/g,function(all,slug,hash){const k=slug||'index';if(!Object.prototype.hasOwnProperty.call(SLUG,k)){return all}return "href='"+enUrl(k)+(hash||'')+"'"})}
-module.exports={SLUG:SLUG,frUrl:frUrl,enUrl:enUrl,segments:segments,translate:translate,links:links};
+// Typographie francaise : espace insecable avant : ; ? ! % » et apres «
+function typo(html){const r=parse(html);(function go(n){if(n.text!==undefined){n.text=n.text.replace(/ ([:;?!%»])/g,'\u00A0$1').replace(/« /g,'«\u00A0');return}if(n.kids){n.kids.forEach(go)}})(r);return ser(r)}
+module.exports={typo:typo,SLUG:SLUG,frUrl:frUrl,enUrl:enUrl,segments:segments,translate:translate,links:links};
