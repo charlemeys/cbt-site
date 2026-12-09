@@ -231,3 +231,5 @@ ol.nlist strong{color:var(--ink);font-weight:600}
 details p a{color:var(--g);text-decoration:underline;text-underline-offset:3px}
 .txt h3{font-size:1.35rem}
 .hero h1{max-width:17.5em;font-size:clamp(1.8rem,4vw,3.55rem);line-height:1.1}
+#notifications .tblw{margin-top:48px}
+@media (max-width:600px){#notifications .tbl{min-width:0}}
