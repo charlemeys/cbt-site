@@ -22,6 +22,7 @@ const P=[
 ['carrieres','Carrières'+S,'Rejoindre C.B.T : nos métiers et candidature spontanée.'],
 ['contact','Contact'+S,'Contactez C.B.T à Bafang, Cameroun.'],
 ['mentions-legales','Mentions légales'+S,'Mentions légales du site de Cameroon Business and Trade.'],
+['politique-qualite','Politique qualité'+S,'Politique qualité de NEO INDUSTRY S.A, société liée à C.B.T : vision, piliers ISO 9001 et valeurs.'],
 ['politique-de-confidentialite','Politique de confidentialité'+S,'Comment Cameroon Business and Trade collecte, utilise et protège les données personnelles.'],
 ['espace-employes','Espace employés'+S,'Espace réservé à l’équipe C.B.T : messagerie, signature et aide.']
 ];
@@ -140,7 +141,7 @@ else{const r=await fetch(RAW+k+'.jpg');if(!r.ok){throw new Error('Photo introuva
 if(buf.length<20000){throw new Error('Photo trop petite : '+k)}
 fs.writeFileSync(path.join(dir,k+'.jpg'),buf);
 }
-for(const f of ['logo.png','favicon.png']){if(process.env.CBT_LOCAL){fs.copyFileSync(path.join(process.env.CBT_LOCAL,f),path.join('public',f))}else{const r=await fetch(RAW+f);if(!r.ok){throw new Error('Fichier introuvable : '+f)}fs.writeFileSync(path.join('public',f),Buffer.from(await r.arrayBuffer()))}}
+for(const f of ['logo.png','favicon.png','neo-industry.png']){if(process.env.CBT_LOCAL){fs.copyFileSync(path.join(process.env.CBT_LOCAL,f),path.join('public',f))}else{const r=await fetch(RAW+f);if(!r.ok){throw new Error('Fichier introuvable : '+f)}fs.writeFileSync(path.join('public',f),Buffer.from(await r.arrayBuffer()))}}
 console.log('Photos : '+J.length);
 }
 async function main(){

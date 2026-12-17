@@ -27,6 +27,7 @@ const SLUG={
 'contact':'contact',
 'mentions-legales':'legal-notice',
 'politique-de-confidentialite':'privacy-policy',
+'politique-qualite':'quality-policy',
 'espace-employes':'staff'
 };
 function frUrl(slug){return slug==='index'?'/':'/'+slug}
