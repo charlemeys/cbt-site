@@ -22,7 +22,7 @@ const P=[
 ['carrieres','Carrières'+S,'Rejoindre C.B.T : nos métiers et candidature spontanée.'],
 ['contact','Contact'+S,'Contactez C.B.T à Bafang, Cameroun.'],
 ['mentions-legales','Mentions légales'+S,'Mentions légales du site de Cameroon Business and Trade.'],
-['politique-qualite','Politique qualité'+S,'Politique qualité de NEO INDUSTRY S.A, société liée à C.B.T : vision, piliers ISO 9001 et valeurs.'],
+['politique-qualite','Politique qualité'+S,'Politique qualité de NEO INDUSTRY S.A, société sœur de C.B.T : vision, piliers ISO 9001 et valeurs.'],
 ['politique-de-confidentialite','Politique de confidentialité'+S,'Comment Cameroon Business and Trade collecte, utilise et protège les données personnelles.'],
 ['espace-employes','Espace employés'+S,'Espace réservé à l’équipe C.B.T : messagerie, signature et aide.']
 ];
