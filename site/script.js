@@ -9,7 +9,7 @@ var p=location.pathname;if(p.length>1&&p.slice(-1)==='/'){p=p.slice(0,-1)}
 var k=de.getAttribute('data-page')||p.slice(1);if(k==='index'){k=''}
 if(k==='cacao'||k==='cafe'||k==='import-export'){k='produits-services'}
 if(k.indexOf('analyse-')===0||k.indexOf('actualite-')===0){k='actualites'}
-if(k==='mentions-legales'){k='a-propos'}
+if(k==='mentions-legales'||k==='carrieres'){k='a-propos'}
 n.querySelectorAll('.nl').forEach(function(a){if(a.getAttribute('data-k')===k){a.classList.add('on')}});
 function split(el){if(el.children.length){return}var ws=el.textContent.split(' ');el.textContent='';var j=0;ws.forEach(function(w){if(!w){return}var o=d.createElement('span');o.className='wd';var s=d.createElement('span');s.className='wi';s.style.setProperty('--i',j);j++;s.textContent=w;o.appendChild(s);el.appendChild(o);el.appendChild(d.createTextNode(' '))});el.classList.add('sp')}
 if(!rm){d.querySelectorAll('main h1,main h2').forEach(split)}
