@@ -192,7 +192,7 @@ const x="<xhtml:link rel='alternate' hreflang='fr' href='"+fr+"'/><xhtml:link re
 sm+='<url><loc>'+fr+'</loc>'+x+'</url>\n<url><loc>'+en+'</loc>'+x+'</url>\n'}
 fs.writeFileSync(path.join('public','sitemap.xml'),sm+'</urlset>\n');
 fs.writeFileSync(path.join('public','robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n');
-for(const f of ['styles.css','anim.css','fin.css','signe.css','net.css','script.js','ouverture.js']){fs.copyFileSync(f,path.join('public',f))}
+for(const f of ['styles.css','anim.css','fin.css','signe.css','boutons.css','script.js','ouverture.js']){fs.copyFileSync(f,path.join('public',f))}
 fs.mkdirSync(path.join('public','app'),{recursive:true});
 for(const f of fs.readdirSync('app')){fs.copyFileSync(path.join('app',f),path.join('public','app',f))}
 fs.mkdirSync(path.join('public','svg'),{recursive:true});
