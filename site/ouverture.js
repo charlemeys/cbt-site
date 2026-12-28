@@ -41,3 +41,20 @@ if(d.hidden){end();return}
 var f0=d.fonts&&d.fonts.ready?Promise.race([d.fonts.ready,new Promise(function(r){setTimeout(r,600)})]):Promise.resolve();
 f0.then(function(){frame(0);requestAnimationFrame(run)});
 })();
+
+/* Logo vivant : un petit geste au survol et au toucher */
+(function(){
+var a=document.querySelector('.hdr .logo'),v=a&&a.querySelector('.lgv');if(!v){return}
+var tm=0,touch=false;
+function play(){if(tm){return}v.classList.add('go');tm=setTimeout(function(){v.classList.remove('go');tm=0},1100)}
+a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){play()}});
+a.addEventListener('focus',play);
+a.addEventListener('pointerdown',function(e){touch=e.pointerType!=='mouse';play()});
+// au doigt, le geste se joue avant de changer de page ; sur l'accueil, on remonte en haut
+a.addEventListener('click',function(e){
+if(e.ctrlKey||e.metaKey||e.shiftKey||e.button){return}
+var home=a.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'');
+if(home){e.preventDefault();play();window.scrollTo({top:0,behavior:'smooth'});return}
+if(touch){e.preventDefault();var u=a.href;setTimeout(function(){location.href=u},560)}
+});
+})();

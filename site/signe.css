@@ -33,18 +33,36 @@
 .mos.m4 figure:nth-child(3){grid-column:span 5}.mos.m4 figure:nth-child(4){grid-column:span 7}
 .mos.m4 .pic,.mos.m4 figure:nth-child(-n+2) .pic{height:400px}
 
-/* rapport de lot */
-.lot{background:#fff;border:1px solid var(--ink);padding:40px 42px 34px}
-.loth{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
-.loth h3{font-size:clamp(1.5rem,2.3vw,2rem);font-weight:300}
-.lot dl{margin:0}
-.lot dl>div{display:grid;grid-template-columns:minmax(0,10.5rem) 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.lot dl>div:last-child{border-bottom:0}
-.lot dt{color:var(--mut);font-size:.94rem}
-.lot dd{margin:0;font-weight:600;font-size:1rem}
-.lot dd{transition:clip-path .7s cubic-bezier(.5,0,.2,1) calc(.35s + var(--k)*.14s)}
+/* accueil : le controle, en une bande courte */
+.ctl{padding:54px 0}
+.ctlr{display:grid;grid-template-columns:1.15fr 1fr;gap:24px 72px;align-items:center}
+.ctlr p{color:#574F46;margin-bottom:16px;max-width:46ch}
+
+/* page Cacao : rapport de lot, compact */
+.lot{background:#fff;border:1px solid var(--ink);padding:26px 34px 12px}
+.loth{display:flex;justify-content:space-between;align-items:baseline;gap:8px 40px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.loth h2{font-size:clamp(1.5rem,2.3vw,2rem)}
+.loth p{color:var(--mut);font-size:.96rem}
+.lot dl{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.lot dl>div{display:grid;grid-template-columns:9.5rem 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lot dl>div:nth-last-child(-n+2){border-bottom:0}
+.lot dt{color:var(--mut);font-size:.92rem}
+.lot dd{margin:0;font-weight:600;font-size:.96rem;transition:clip-path .7s cubic-bezier(.5,0,.2,1) calc(.3s + var(--k)*.09s)}
 .js .lot.rv dd{clip-path:inset(0 100% 0 0)}
 .js .lot.rv.in dd{clip-path:inset(0)}
+
+/* logo vivant : au survol ou au toucher */
+.lgv{overflow:visible}
+.logo:hover .lgv{transform:none}
+.lgv>*{transform-box:fill-box;transform-origin:50% 100%}
+.lgv .v3{transform-origin:20% 100%}
+.lgv.go .v1{animation:lgh .8s cubic-bezier(.3,0,.3,1)}
+.lgv.go .v2{animation:lgh .8s .1s cubic-bezier(.3,0,.3,1)}
+.lgv.go .v3{animation:lgm .9s cubic-bezier(.4,0,.2,1)}
+.lgv.go .v4{animation:lgc .95s .06s cubic-bezier(.4,0,.2,1)}
+@keyframes lgh{38%{transform:translateY(-130px)}72%{transform:translateY(14px)}}
+@keyframes lgm{42%{transform:rotate(-7deg) translateY(-30px)}}
+@keyframes lgc{45%{transform:translateY(-75px) scale(1.4)}}
 
 /* en-tetes signes par une forme du logo */
 .ph.sg{background:var(--g);min-height:460px}.ph.sg.sm{min-height:380px}
@@ -56,7 +74,7 @@
 .ph.sg-personne>img{height:125%;top:-4%}
 .ph.sg-planteur>img{height:140%;top:-6%;right:7vw}
 @keyframes sgi{from{opacity:0;transform:translateY(50px)}}
-@media (max-width:960px){.ph.sg,.ph.sg.sm{min-height:340px}.ph.sg>img{right:-60px;height:115%;top:0}.lot{padding:26px 22px}.mos.m4 figure:nth-child(n){grid-column:span 12}.mos.m4 figure:nth-child(n) .pic{height:280px}}
-@media (max-width:560px){.lot dl>div{grid-template-columns:1fr;gap:2px}}
-@media (prefers-reduced-motion:reduce){.ph.sg>img{animation:none}.fp,.lot dd{transition:none}}
+@media (max-width:960px){.ph.sg,.ph.sg.sm{min-height:340px}.ph.sg>img{right:-60px;height:115%;top:0}.ctlr{grid-template-columns:1fr}.lot{padding:22px 20px 8px}.lot dl{grid-template-columns:1fr}.lot dl>div:nth-last-child(2){border-bottom:1px solid var(--line)}.mos.m4 figure:nth-child(n){grid-column:span 12}.mos.m4 figure:nth-child(n) .pic{height:280px}}
+@media (max-width:560px){.lot dl>div{grid-template-columns:7.6rem 1fr;gap:12px;padding:9px 0}}
+@media (prefers-reduced-motion:reduce){.ph.sg>img{animation:none}.fp,.lot dd{transition:none}.lgv.go>*{animation:none!important}}
 main section:not(.dark) .kick{color:var(--cab)}
