@@ -15,3 +15,14 @@
 @media (max-width:480px){.hero .acts{flex-direction:column;align-items:stretch}}
 @media (max-width:1180px){nav .dd{box-shadow:none!important}}
 .fsep{display:none}
+/* appel de fin de page : bande fine */
+section:has(>.w>.cta){padding:34px 0}
+section:has(>.w>.cta):not(.sand){padding-top:0!important;padding-bottom:56px}
+.cta{padding:22px 24px 22px 34px;display:flex;align-items:center;justify-content:space-between;gap:18px 32px}
+.cta>div{display:block}
+.cta h2{font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.2;max-width:none}
+.cta p{font-size:.98rem;line-height:1.45;margin:4px 0 0;max-width:none}
+.cta .btn{flex:none}
+@media (max-width:700px){.cta{flex-direction:column;align-items:flex-start;padding:24px}section:has(>.w>.cta):not(.sand){padding-bottom:40px}}
+section.sand+section:has(>.w>.cta):not(.sand){padding-top:56px!important}
+@media (max-width:700px){section.sand+section:has(>.w>.cta):not(.sand){padding-top:40px!important}}
