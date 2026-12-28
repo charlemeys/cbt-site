@@ -1,0 +1,62 @@
+/* Le logo comme signature : ouverture, photos dans les formes, rapport de lot, en-tetes */
+.hdr,.hdr.s{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.st span{opacity:.88;font-size:.96rem}
+.lead,.txt p,.cb p{color:#574F46}
+.dark .lead{color:rgba(255,255,255,.86)}
+
+/* ouverture : "La rencontre" */
+.intro{--d0:.35s}
+.intro .curtain{display:block;background:#fff;color:var(--ink);animation:ouf 0s 8s forwards;text-align:center}
+@keyframes ouf{to{visibility:hidden}}
+.osv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.osv g>*{opacity:0}
+.curtain .owm{position:absolute;left:0;right:0;opacity:0}
+.owm b{display:block;overflow:hidden;font-family:var(--serif);font-weight:300;font-size:clamp(3.2rem,6vw,5.4rem);line-height:1.08;letter-spacing:.06em;animation:none}
+.owm b span{display:inline-block;transform:translateY(110%)}
+.owm i{display:block;height:auto;width:auto;margin:4px 0 0;background:none;animation:none;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.05rem,1.5vw,1.35rem);color:var(--mut)}
+@media (prefers-reduced-motion:no-preference){
+.intro:not(.ouv) .hero>*,.intro:not(.ouv) .hero .w>*,.intro:not(.ouv) .ph>*,.intro:not(.ouv) .ph .w>*{animation-play-state:paused}
+}
+@media (prefers-reduced-motion:reduce){.intro .curtain{display:none}}
+
+/* photos dans les formes du logo */
+.fmf{justify-self:center;width:100%;max-width:460px}
+.fm{display:block;width:100%;height:auto;overflow:visible}
+.fmf .cap{text-align:center}
+.fp{transition:transform 1.3s cubic-bezier(.22,1,.36,1),opacity .9s ease}
+.js .fmf.rv .fp{opacity:0}
+.js .fmf.rv .fp1,.js .fmf.rv .fp4{transform:translate(110px,-50px)}
+.js .fmf.rv .fp2,.js .fmf.rv .fp5{transform:translate(-110px,20px)}
+.js .fmf.rv .fp3{transform:translateY(110px)}
+.js .fmf.rv .fp6{transform:translateY(-60px);transition-delay:.7s}
+.js .fmf.rv.in .fp{opacity:1;transform:none}
+.mos.m4 figure:nth-child(3){grid-column:span 5}.mos.m4 figure:nth-child(4){grid-column:span 7}
+.mos.m4 .pic,.mos.m4 figure:nth-child(-n+2) .pic{height:400px}
+
+/* rapport de lot */
+.lot{background:#fff;border:1px solid var(--ink);padding:40px 42px 34px}
+.loth{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.loth h3{font-size:clamp(1.5rem,2.3vw,2rem);font-weight:300}
+.lot dl{margin:0}
+.lot dl>div{display:grid;grid-template-columns:minmax(0,10.5rem) 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lot dl>div:last-child{border-bottom:0}
+.lot dt{color:var(--mut);font-size:.94rem}
+.lot dd{margin:0;font-weight:600;font-size:1rem}
+.lot dd{transition:clip-path .7s cubic-bezier(.5,0,.2,1) calc(.35s + var(--k)*.14s)}
+.js .lot.rv dd{clip-path:inset(0 100% 0 0)}
+.js .lot.rv.in dd{clip-path:inset(0)}
+
+/* en-tetes signes par une forme du logo */
+.ph.sg{background:var(--g);min-height:460px}.ph.sg.sm{min-height:380px}
+.ph.sg::after{display:none}
+.ph.sg h1,.ph.sg p,.ph.sg .bc{text-shadow:none}
+.ph.sg>img{left:auto;right:4vw;width:auto;height:150%;top:-14%;object-fit:contain;animation:sgi 1.4s cubic-bezier(.22,1,.36,1) both}
+.ph.sg-cameroun>img{height:112%;top:-2%;right:8vw}
+.ph.sg-ensemble>img{height:128%;top:-8%;right:7vw}
+.ph.sg-personne>img{height:125%;top:-4%}
+.ph.sg-planteur>img{height:140%;top:-6%;right:7vw}
+@keyframes sgi{from{opacity:0;transform:translateY(50px)}}
+@media (max-width:960px){.ph.sg,.ph.sg.sm{min-height:340px}.ph.sg>img{right:-60px;height:115%;top:0}.lot{padding:26px 22px}.mos.m4 figure:nth-child(n){grid-column:span 12}.mos.m4 figure:nth-child(n) .pic{height:280px}}
+@media (max-width:560px){.lot dl>div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){.ph.sg>img{animation:none}.fp,.lot dd{transition:none}}
+main section:not(.dark) .kick{color:var(--cab)}

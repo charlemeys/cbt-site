@@ -27,7 +27,7 @@ const P=[
 ['espace-employes','Espace employés'+S,'Espace réservé à l’équipe C.B.T : messagerie, signature et aide.']
 ];
 // Photos CBT deja recadrees et ameliorees, stockees dans le depot GitHub
-const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','poster-cour','poster-entrepot','poster-ensachage','bureau','conteneur-double','palettes','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','installation','blouse-cbt','piles','bureau-cbt','cacao-1','cacao-2','cacao-3','cacao-4','cafe-1','cafe-2','cafe-3','cafe-4'];
+const J=['site','entrepot','cacao-stock','camion','equipe','jute','stock','mur-sacs','vue-site','cour','labo-echantillons','camion-conteneur','sacs-jute','chargement','vrac','cariste','labo','coupe','empotage','cafe-sacs','manutention','recolte','cabosse-ouverte','feves','cabosses-rouges','poster-cour','poster-entrepot','poster-ensachage','bureau','conteneur-double','palettes','attelage','deux-conteneurs','ensachage','tas-jute','conteneurs-arriere','baches','equipe-sacs','paillasse','hangar','atelier','sacs-blancs','administration','installation','blouse-cbt','piles','bureau-cbt','cacao-1','cacao-2','cacao-3','cacao-4','cafe-1','cafe-2','cafe-3','cafe-4','forme-plantation','forme-entrepot','forme-labo'];
 // Remplacements : 'page|photo Unsplash' -> [cle CBT, texte alternatif]
 const M={
 'analyse-rdue|1781453641222-5eefaed81436':['u-foret','Forêt tropicale vue du ciel'],
@@ -192,9 +192,11 @@ const x="<xhtml:link rel='alternate' hreflang='fr' href='"+fr+"'/><xhtml:link re
 sm+='<url><loc>'+fr+'</loc>'+x+'</url>\n<url><loc>'+en+'</loc>'+x+'</url>\n'}
 fs.writeFileSync(path.join('public','sitemap.xml'),sm+'</urlset>\n');
 fs.writeFileSync(path.join('public','robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n');
-for(const f of ['styles.css','anim.css','fin.css','script.js']){fs.copyFileSync(f,path.join('public',f))}
+for(const f of ['styles.css','anim.css','fin.css','signe.css','script.js','ouverture.js']){fs.copyFileSync(f,path.join('public',f))}
 fs.mkdirSync(path.join('public','app'),{recursive:true});
 for(const f of fs.readdirSync('app')){fs.copyFileSync(path.join('app',f),path.join('public','app',f))}
+fs.mkdirSync(path.join('public','svg'),{recursive:true});
+for(const f of fs.readdirSync('svg')){fs.copyFileSync(path.join('svg',f),path.join('public','svg',f))}
 fs.mkdirSync(path.join('public','fonts'),{recursive:true});
 for(const f of fs.readdirSync('fonts')){fs.copyFileSync(path.join('fonts',f),path.join('public','fonts',f))}
 console.log('Pages : '+P.length+' x 2 langues');
